@@ -1,0 +1,198 @@
+/* Official VStream Moodle Activity Plugin (mod_vstream)
+ * IMPORTANT DRM INVARIANT: Never apply blur filters or translucent glass overlays
+ * inside or overlapping the video player container so Windows Chromium keeps
+ * hardware DirectComposition protected overlays intact.
+ */
+
+.vstream-moodle-container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto 1.5rem;
+}
+
+.vstream-player-wrapper {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #0b0b12;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.vstream-player-wrapper.is-portrait {
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.vstream-player-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background-color: #000000;
+}
+
+.vstream-progress-bar-card {
+    margin-top: 0.875rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: #1e293b;
+}
+
+.vstream-progress-track {
+    flex: 1 1 200px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: #e2e8f0;
+    overflow: hidden;
+}
+
+.vstream-progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background-color: #4f46e5;
+    transition: width 0.25s ease;
+}
+
+.vstream-progress-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    background-color: #eef2ff;
+    color: #3730a3;
+}
+
+.vstream-progress-badge.is-completed {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.vstream-notice-card {
+    padding: 1.25rem;
+    border-radius: 12px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 0.925rem;
+}
+
+.vstream-picker-panel {
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid #dbe4f0;
+    background-color: #f8fafc;
+    margin-bottom: 1rem;
+}
+
+.vstream-picker-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    align-items: center;
+}
+
+.vstream-picker-list {
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.vstream-picker-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+}
+
+.vstream-picker-item:last-child {
+    border-bottom: 0;
+}
+
+.vstream-picker-item:hover,
+.vstream-picker-item.is-selected {
+    background-color: #eef2ff;
+}
+
+.vstream-picker-meta {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.vstream-picker-title {
+    font-weight: 600;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vstream-picker-sub {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.vstream-connect-card {
+    max-width: 760px;
+    padding: 1.25rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #dbe4f0;
+    background-color: #ffffff;
+    margin-bottom: 1.25rem;
+}
+
+.vstream-connect-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.vstream-connect-status.is-connected {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.vstream-connect-status.is-disconnected {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+@media (max-width: 640px) {
+    .vstream-progress-bar-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .vstream-picker-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
